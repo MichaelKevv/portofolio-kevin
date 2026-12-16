@@ -5,23 +5,26 @@ export default <Partial<Config>>{
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Outfit', 'Inter', 'sans-serif'],
+        sans: ['Inter', 'Outfit', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', 'Outfit', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        background: "#030014", // Very deep space blue/black
-        foreground: "#ffffff",
-        card: "rgba(255, 255, 255, 0.03)", // Very faint glass
+        background: "#06050f",
+        foreground: "#f5f3ff",
+        surface: "#0d0b1c",
+        card: "rgba(255, 255, 255, 0.03)",
         "card-foreground": "#ffffff",
         primary: {
-            DEFAULT: "#a855f7", // Purple-500
+            DEFAULT: "#8b5cf6",
             foreground: "#ffffff",
         },
         secondary: {
-            DEFAULT: "#22d3ee", // Cyan-400
+            DEFAULT: "#22d3ee",
             foreground: "#000000",
         },
         accent: {
-            DEFAULT: "#e879f9", // Fuchsia-400
+            DEFAULT: "#e879f9",
             foreground: "#000000",
         },
         border: "rgba(255, 255, 255, 0.1)",
@@ -29,6 +32,9 @@ export default <Partial<Config>>{
       animation: {
         'blob': 'blob 7s infinite',
         'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+        'float': 'float 7s ease-in-out infinite',
+        'float-delayed': 'float 7s ease-in-out 1.5s infinite',
+        'marquee': 'marquee 32s linear infinite',
       },
       keyframes: {
         blob: {
@@ -40,7 +46,15 @@ export default <Partial<Config>>{
         fadeInUp: {
           '0%': { opacity: '0', transform: 'translateY(30px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
-        }
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-12px)' },
+        },
+        marquee: {
+          '0%': { transform: 'translateX(0)' },
+          '100%': { transform: 'translateX(-50%)' },
+        },
       }
     }
   }
